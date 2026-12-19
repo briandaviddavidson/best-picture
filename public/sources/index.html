@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources &amp; methods · The Envelope, Please</title>
+<meta name="description" content="Where the data in “The Envelope, Please” comes from, and how it was processed.">
+<style>
+:root{--bg:#faf9f6;--surface:#ffffff;--text:#1a1a1a;--muted:#6b6b6b;--rule:#e2dfd8;--accent:#b3263a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 20px 64px}nav{font-size:14px;display:flex;gap:16px;flex-wrap:wrap}nav a{color:inherit;opacity:.8;text-decoration:none;font-weight:500}nav a:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:28px 0 4px}.sub{color:var(--muted);margin:0 0 28px}
+h2{font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--rule)}h3{font-size:17px;margin:24px 0 6px}
+a{color:var(--accent)}code{font-size:.9em;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:0 4px;word-break:break-word}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:4px 20px 12px;margin:0 0 20px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--rule)}
+li{margin:4px 0;overflow-wrap:anywhere}footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style></head><body><main>
+<nav aria-label="Navigation"><a id="back-story" href="../">&larr; Back to the story</a><a href="https://briandaviddavidson.com/">briandaviddavidson.com</a></nav>
+<h1>Sources &amp; methods</h1><p class="sub">The Envelope, Please</p>
+<section class="card"><p>Retrieved 2026-11-06 with <code>npm run fetch-data</code> (see <code>data/raw/fetch-log.json</code> after a run; raw files are not committed).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it supplies</th>
+<th>URL</th>
+<th>Terms / license</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wikipedia, &quot;Academy Award for Best Picture&quot; (revision 1383091331)</td>
+<td><strong>Primary list</strong>: all 621 nominees and 98 winners by ceremony, credited producers/studios, the five names of the category, footnotes on the 2nd and 93rd–94th ceremonies</td>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture">https://en.wikipedia.org/wiki/Academy_Award_for_Best_Picture</a> (via the MediaWiki API)</td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr>
+<td>Wikipedia page props</td>
+<td>Each nominee&#39;s article → Wikidata item (follows redirects)</td>
+<td><a target="_blank" rel="noopener" href="https://en.wikipedia.org/w/api.php">https://en.wikipedia.org/w/api.php</a></td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr>
+<td>Wikidata</td>
+<td>TMDB movie ID (P4947), IMDb ID (P345), publication date (P577) per film; and Wikidata&#39;s own Best Picture win statements, used only as a cross-check. Property IDs are verified against their English labels on every run, and the award item is looked up by label (it resolved to Q102427)</td>
+<td><a target="_blank" rel="noopener" href="https://query.wikidata.org/">https://query.wikidata.org/</a></td>
+<td>CC0</td>
+</tr>
+<tr>
+<td>TMDB API</td>
+<td>Runtime, genres, production countries, original language, budget, revenue (worldwide gross), and U.S. watch providers</td>
+<td><a target="_blank" rel="noopener" href="https://developer.themoviedb.org/">https://developer.themoviedb.org/</a></td>
+<td>TMDB API terms: attribution required (&quot;This product uses the TMDB API but is not endorsed or certified by TMDB&quot;); cache no longer than 6 months</td>
+</tr>
+<tr>
+<td>JustWatch (via TMDB)</td>
+<td>U.S. streaming, free, rent and buy availability, and provider logos</td>
+<td><a target="_blank" rel="noopener" href="https://www.justwatch.com/">https://www.justwatch.com/</a></td>
+<td>Attribution to JustWatch required wherever availability is shown</td>
+</tr>
+<tr>
+<td>Wikimedia Pageviews API</td>
+<td>Monthly English Wikipedia user pageviews per film, July 2015 to the last full month</td>
+<td><a target="_blank" rel="noopener" href="https://wikimedia.org/api/rest_v1/">https://wikimedia.org/api/rest_v1/</a></td>
+<td>CC0</td>
+</tr>
+<tr>
+<td>FRED, series CPIAUCNS (from BLS)</td>
+<td>CPI-U, not seasonally adjusted, used to convert box office to current dollars</td>
+<td><a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/CPIAUCNS">https://fred.stlouisfed.org/series/CPIAUCNS</a></td>
+<td>Public domain (BLS)</td>
+</tr>
+<tr>
+<td>Academy Awards Database</td>
+<td>Not fetched (no API). Used only to confirm the spot checks by hand</td>
+<td><a target="_blank" rel="noopener" href="https://awardsdatabase.oscars.org/">https://awardsdatabase.oscars.org/</a></td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>Provider logos in <code>public/logos/</code> are the services&#39; trademarks, shown only to indicate where a film is available, as JustWatch and TMDB display them. Refresh them with <code>npm run fetch-data -- --force=logos</code>.</p>
+</section>
+<h2>How the data was checked and processed</h2><p>Every problem the build ran into is logged here rather than dropped silently.</p><section class="card"><h2>Coverage</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nominations parsed from Wikipedia</td>
+<td>621</td>
+</tr>
+<tr>
+<td>Winners</td>
+<td>98</td>
+</tr>
+<tr>
+<td>Ceremonies</td>
+<td>98 (1–98)</td>
+</tr>
+<tr>
+<td>Matched to TMDB</td>
+<td>621</td>
+</tr>
+<tr>
+<td>With runtime</td>
+<td>621</td>
+</tr>
+<tr>
+<td>With box office (TMDB revenue &gt; 0)</td>
+<td>492</td>
+</tr>
+<tr>
+<td>With US watch-provider data</td>
+<td>601</td>
+</tr>
+<tr>
+<td>With pageviews</td>
+<td>621</td>
+</tr>
+</tbody></table></div>
+<h2>Special cases handled</h2>
+<ul>
+<li>Wings (1): Won Outstanding Picture at the 1st ceremony. That night a second top prize, Unique and Artistic Picture, went to Sunrise; the Academy later dropped that award and counts Wings as the first Best Picture. Sunrise is not counted as a Best Picture nominee.</li>
+<li>La La Land (89): Announced as the winner by mistake after the wrong envelope was handed to the presenters; Moonlight was the actual winner.</li>
+<li>Moonlight (89): The real winner, announced minutes after La La Land was read out in error.</li>
+<li>2nd ceremony (1928/29): no official nominees were announced; the five films are the de facto nominees the Academy later reconstructed.</li>
+<li>Category name changes come from the &quot;Category name changes&quot; list in the same Wikipedia article: Outstanding Picture (1927/28–1928/29); Outstanding Production (1929/30–1940); Outstanding Motion Picture (1941–1943); Best Motion Picture (1944–1961); Best Picture (1962–present).</li>
+<li>Split-year eligibility (1927/28 to 1932/33) is mapped to the later year; 2020/21 (COVID-extended) is mapped to 2020.</li>
+<li>CPI years averaged from fewer than 12 months: 2025 (11 months). Box office is adjusted to 2025 dollars.</li>
+<li>Language override: The Artist (2011) is silent; TMDB lists French (production country), so it is not counted as a non-English winner.</li>
+<li>Each film appears once; no film has been nominated twice. Remakes are distinct films and are matched by Wikidata item, not title.</li>
+</ul>
+<h2>Envelopes and oddities shown on the page</h2>
+<ul>
+<li>Two top prizes, and a talkie left out (1927/28)</li>
+<li>The year with no nominees (1928/29)</li>
+<li>The trophy went to the father (1929/30)</li>
+<li>Second and third place, announced (1932/33, 1934, 1935)</li>
+<li>The wrong envelope (2016)</li>
+<li>A 14-month year, then a 10-month one (2020/21 and 2021)</li>
+<li>From 3 nominees to 12 (1927/28 to 2025)</li>
+</ul>
+<h2>Parser problems</h2>
+<p>None.</p>
+<h2>Films not matched to TMDB</h2>
+<p>None.</p>
+<h2>Wikidata had more than one TMDB ID</h2>
+<p>None.</p>
+<h2>Wikidata cross-check of winners</h2>
+<p>All ceremonies agree.</p>
+<h2>Missing runtime</h2>
+<p>None.</p>
+<h2>Missing box office (129)</h2>
+<p>TMDB revenue is crowd-sourced and sparse before about 1970. These films are left out of box-office comparisons rather than guessed.</p>
+<p>The Racket (1927/28); Alibi (1928/29); The Hollywood Revue (1928/29); In Old Arizona (1928/29); The Patriot (1928/29); The Big House (1929/30); Disraeli (1929/30); The Divorcee (1929/30); The Love Parade (1929/30); East Lynne (1930/31); The Front Page (1930/31); Skippy (1930/31); Grand Hotel (1931/32); Arrowsmith (1931/32); One Hour with You (1931/32); Shanghai Express (1931/32); The Smiling Lieutenant (1931/32); A Farewell to Arms (1932/33); I Am a Fugitive from a Chain Gang (1932/33); Lady for a Day (1932/33); Smilin&#39; Through (1932/33); State Fair (1932/33); Cleopatra (1934); Flirtation Walk (1934); Here Comes the Navy (1934); The House of Rothschild (1934); Imitation of Life (1934); Viva Villa! (1934); The White Parade (1934); Broadway Melody of 1936 (1935); Captain Blood (1935); Les Misérables (1935); Ruggles of Red Gap (1935); Dodsworth (1936); Libeled Lady (1936); Mr. Deeds Goes to Town (1936); Romeo and Juliet (1936); The Story of Louis Pasteur (1936); A Tale of Two Cities (1936); Three Smart Girls (1936); The Life of Emile Zola (1937); Captains Courageous (1937); Dead End (1937); In Old Chicago (1937); Lost Horizon (1937); One Hundred Men and a Girl (1937); Boys Town (1938); Four Daughters (1938); Jezebel (1938); Pygmalion (1938); Test Pilot (1938); Dark Victory (1939); Love Affair (1939); Of Mice and Men (1939); Wuthering Heights (1939); Rebecca (1940); All This, and Heaven Too (1940); Foreign Correspondent (1940); Kitty Foyle (1940); The Letter (1940); The Long Voyage Home (1940); Our Town (1940); Blossoms in the Dust (1941); Here Comes Mr. Jordan (1941); Hold Back the Dawn (1941); The Little Foxes (1941); One Foot in Heaven (1941); Kings Row (1942); The Magnificent Ambersons (1942); The Pied Piper (1942); The Pride of the Yankees (1942); Wake Island (1942); Yankee Doodle Dandy (1942); Heaven Can Wait (1943); Madame Curie (1943); The More the Merrier (1943); The Ox-Bow Incident (1943); The Song of Bernadette (1943); Watch on the Rhine (1943); Gaslight (1944); Since You Went Away (1944); Henry V (1946); The Razor&#39;s Edge (1946); The Yearling (1946); The Bishop&#39;s Wife (1947); Hamlet (1948); Johnny Belinda (1948); The Snake Pit (1948); All the King&#39;s Men (1949); Battleground (1949); Born Yesterday (1950); Father of the Bride (1950); Decision Before Dawn (1951); Moulin Rouge (1952); The Country Girl (1954); Three Coins in the Fountain (1954); Love Is a Many-Splendored Thing (1955); Mister Roberts (1955); The Rose Tattoo (1955); Peyton Place (1957); Sayonara (1957); Auntie Mame (1958); The Defiant Ones (1958); Separate Tables (1958); The Diary of Anne Frank (1959); Room at the Top (1959); Sons and Lovers (1960); The Sundowners (1960); Fanny (1961); Tom Jones (1963); America America (1963); Darling (1965); Ship of Fools (1965); A Thousand Clowns (1965); Alfie (1966); The Russians Are Coming, the Russians Are Coming (1966); Anne of the Thousand Days (1969); Nicholas and Alexandra (1971); The Emigrants (1972); Sounder (1972); Cries and Whispers (1973); Lenny (1974); Bound for Glory (1976); The Turning Point (1977); The Dresser (1983); Hope and Glory (1987); The Power of the Dog (2021); All Quiet on the Western Front (2022); Train Dreams (2025)</p>
+<h2>Missing pageviews</h2>
+<p>None.</p>
+<h2>Streaming services without a logo</h2>
+<p>None.</p>
+<h2>Spot checks</h2>
+<p>Known facts, checked automatically:</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 1st ceremony winner is Wings</li>
+<li><input checked="" disabled="" type="checkbox"> 89th ceremony winner is Moonlight, not La La Land</li>
+<li><input checked="" disabled="" type="checkbox"> 92nd ceremony winner is Parasite (Korean-language)</li>
+<li><input checked="" disabled="" type="checkbox"> 82nd ceremony (2009 films) had 10 nominees</li>
+<li><input checked="" disabled="" type="checkbox"> 17th–81st ceremonies each had 5 nominees</li>
+<li><input checked="" disabled="" type="checkbox"> Gone with the Wind runs over 220 minutes</li>
+<li><input checked="" disabled="" type="checkbox"> Titanic (1997) grossed over $1.8B nominal</li>
+<li><input checked="" disabled="" type="checkbox"> Every ceremony has exactly one winner</li>
+<li><input checked="" disabled="" type="checkbox"> Total nominations match the Wikipedia article (621)</li>
+</ul>
+<p>Processed rows to compare against Wikipedia, TMDB and the Academy database by hand:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Film</th>
+<th>Ceremony</th>
+<th>Year</th>
+<th>Runtime</th>
+<th>Genres</th>
+<th>Countries</th>
+<th>Lang</th>
+<th>TMDB</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wings</td>
+<td>1</td>
+<td>1927/28</td>
+<td>144</td>
+<td>Drama, Action, War, Romance</td>
+<td>US</td>
+<td>en</td>
+<td>28966</td>
+</tr>
+<tr>
+<td>Casablanca</td>
+<td>16</td>
+<td>1943</td>
+<td>102</td>
+<td>Drama, Romance</td>
+<td>US</td>
+<td>en</td>
+<td>289</td>
+</tr>
+<tr>
+<td>The Godfather</td>
+<td>45</td>
+<td>1972</td>
+<td>175</td>
+<td>Drama, Crime</td>
+<td>US</td>
+<td>en</td>
+<td>238</td>
+</tr>
+<tr>
+<td>Titanic</td>
+<td>70</td>
+<td>1997</td>
+<td>194</td>
+<td>Drama, Romance</td>
+<td>US</td>
+<td>en</td>
+<td>597</td>
+</tr>
+<tr>
+<td>Parasite</td>
+<td>92</td>
+<td>2019</td>
+<td>133</td>
+<td>Comedy, Thriller, Drama</td>
+<td>KR</td>
+<td>ko</td>
+<td>496243</td>
+</tr>
+<tr>
+<td>CODA</td>
+<td>94</td>
+<td>2021</td>
+<td>112</td>
+<td>Drama, Music, Romance</td>
+<td>FR, US</td>
+<td>en</td>
+<td>776503</td>
+</tr>
+</tbody></table></div>
+</section>
+<footer>Figures on the story page are computed from these sources by the scripts in the project's repository. A data story by Brian Davidson, built with Claude.</footer>
+</main><script>(function(){var a=document.getElementById('back-story');a.href=location.pathname.replace(/sources\/?(index\.html)?$/,'')||'/';})();</script>
+</body></html>
