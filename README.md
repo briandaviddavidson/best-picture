@@ -55,3 +55,9 @@ Wikidata, Wikipedia, Wikimedia and FRED need no keys. The script sends a descrip
 Nominees from Wikipedia (CC BY-SA). Film data from [TMDB](https://www.themoviedb.org/); this product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability from [JustWatch](https://www.justwatch.com/). Pageviews from Wikimedia; CPI from BLS via FRED.
 
 An independent fan project, not affiliated with, endorsed by, or sponsored by the Academy of Motion Picture Arts and Sciences. "Academy Awards" and "Oscar" are the Academy's trademarks and are used here only to describe the award. The design is original: no statuette, no official marks, no posters or stills. Streaming logos belong to their owners and appear only to show where a film is available.
+
+## License
+
+- **Code** (scripts and site source): [MIT](LICENSE).
+- **Original writing, captions, charts and `data/findings.json`**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse with credit.
+- **Underlying data**: not relicensed. It keeps the terms of its original sources, listed in [`data/SOURCES.md`](data/SOURCES.md). Data derived from Wikipedia stays under CC BY-SA 4.0. TMDB data is used under the TMDB API terms (attribution required, limited caching), and streaming availability is attributed to JustWatch, so neither is redistributed in this repo.
